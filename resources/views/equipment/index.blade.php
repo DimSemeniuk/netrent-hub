@@ -90,7 +90,7 @@
                                 {{ $item->category->name }}
                             </span>
                             <span class="text-xs font-semibold {{ $available > 0 ? 'text-emerald-600' : 'text-rose-600' }}">
-                                Доступно місць: {{ $available }} / {{ $item->capacity }}
+                                В наявності: {{ $available }} / {{ $item->capacity }}
                             </span>
                         </div>
 
