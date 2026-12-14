@@ -90,15 +90,18 @@
                                 {{ $item->category->name }}
                             </span>
                             <span class="text-xs font-semibold {{ $available > 0 ? 'text-emerald-600' : 'text-rose-600' }}">
-                                В наявності: {{ $available }} / {{ $item->capacity }}
+                                Доступно місць: {{ $available }} / {{ $item->capacity }}
                             </span>
                         </div>
 
                         <h2 class="text-lg font-bold text-slate-900 mb-2">{{ $item->title }}</h2>
                         <p class="text-sm text-slate-600 line-clamp-3 mb-4 flex-1">{{ $item->description }}</p>
 
-                        <div class="text-xs text-slate-500 mb-4 pt-3 border-t border-slate-100">
-                            Початок: <strong class="text-slate-700">{{ $item->starts_at->format('d.m.Y H:i') }}</strong>
+                        <div class="text-xs text-slate-500 mb-4 pt-3 border-t border-slate-100 space-y-1">
+                            <div>Оренда: <strong class="text-slate-800">{{ number_format($item->rental_price, 2) }} грн</strong> &bull; Початок: <strong class="text-slate-700">{{ $item->starts_at->format('d.m.Y H:i') }}</strong></div>
+                            @if($item->is_purchasable && $item->purchase_price !== null)
+                                <div>Купівля: <strong class="text-emerald-700">{{ number_format($item->purchase_price, 2) }} грн</strong> (склад: {{ $item->availableStockCount() }})</div>
+                            @endif
                         </div>
 
                         <a href="{{ route('equipment.show', $item) }}"

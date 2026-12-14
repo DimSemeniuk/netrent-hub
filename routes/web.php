@@ -3,6 +3,8 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\EquipmentController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\RentalRequestController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -16,11 +18,12 @@ Route::middleware('guest')->group(function () {
     Route::post('/register', [AuthController::class, 'register']);
 });
 
-Route::post('/logout', [AuthController::class, 'logout'])
-    ->middleware('auth')
-    ->name('logout');
+Route::middleware('auth')->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+    Route::get('/profile', [ProfileController::class, 'index'])->name('profile.index');
+    Route::post('/equipment/{equipmentItem:slug}/request', [RentalRequestController::class, 'store'])->name('requests.store');
+    Route::patch('/equipment/{equipmentItem:slug}/request/cancel', [RentalRequestController::class, 'cancel'])->name('requests.cancel');
+});
 
-Route::view('/profile', 'home')->middleware('auth')->name('profile.index');
+// Временная заглушка админки (заменим на Этапе 5)
 Route::view('/admin', 'home')->middleware(['auth', 'admin'])->name('admin.dashboard');
-Route::post('/equipment/{equipmentItem:slug}/request', fn () => back())->middleware('auth')->name('requests.store');
-Route::patch('/equipment/{equipmentItem:slug}/request/cancel', fn () => back())->middleware('auth')->name('requests.cancel');
