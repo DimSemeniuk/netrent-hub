@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Каталог обладнання — NetRent Hub')
+@section('title', 'Каталог обладнання - NetRent Hub')
 
 @section('content')
     <div class="mb-6">
@@ -59,7 +59,6 @@
         </div>
     </form>
 
-    <!-- Список карток -->
     @if($items->isEmpty())
         <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center">
             <h2 class="text-lg font-bold text-slate-800 mb-1">За вашим запитом обладнання не знайдено</h2>

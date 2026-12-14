@@ -113,7 +113,6 @@ class RentalRequestController extends Controller
                         return 'error:Обраний період виходить за межі доступності обладнання.';
                     }
 
-                    // Перевіряємо перетин лише з активними заявками на оренду
                     $overlappingRentalCount = RentalRequest::query()
                         ->where('equipment_item_id', $lockedItem->id)
                         ->where('request_type', 'rental')

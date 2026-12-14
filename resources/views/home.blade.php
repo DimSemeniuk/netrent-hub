@@ -3,7 +3,6 @@
 @section('title', 'NetRent Hub — Сервіс надання інтернет-обладнання')
 
 @section('content')
-    <!-- Hero-блок -->
     <section class="bg-gradient-to-br from-slate-900 via-slate-800 to-sky-950 text-white rounded-2xl p-8 sm:p-12 shadow-lg mb-10">
         <div class="max-w-3xl">
             <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-sky-500/20 text-sky-300 border border-sky-400/30 mb-4">
@@ -35,7 +34,6 @@
         </div>
     </section>
 
-    <!-- Категорії -->
     <section class="mb-10">
         <h2 class="text-xl font-bold text-slate-900 mb-4">Категорії обладнання</h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -58,7 +56,6 @@
         </div>
     </section>
 
-    <!-- Актуальне обладнання -->
     <section>
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
             <div>

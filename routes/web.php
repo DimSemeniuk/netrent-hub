@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\EquipmentController as AdminEquipmentController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\EquipmentController;
 use App\Http\Controllers\HomeController;
@@ -25,5 +27,16 @@ Route::middleware('auth')->group(function () {
     Route::patch('/equipment/{equipmentItem:slug}/request/cancel', [RentalRequestController::class, 'cancel'])->name('requests.cancel');
 });
 
-// Временная заглушка админки (заменим на Этапе 5)
-Route::view('/admin', 'home')->middleware(['auth', 'admin'])->name('admin.dashboard');
+Route::middleware(['auth', 'admin'])
+    ->prefix('admin')
+    ->name('admin.')
+    ->group(function () {
+        Route::get('/', [AdminDashboardController::class, 'index'])->name('dashboard');
+        Route::get('/requests', [AdminDashboardController::class, 'requests'])->name('requests.index');
+
+        Route::get('/equipment/create', [AdminEquipmentController::class, 'create'])->name('equipment.create');
+        Route::post('/equipment', [AdminEquipmentController::class, 'store'])->name('equipment.store');
+        Route::get('/equipment/{equipmentItem}/edit', [AdminEquipmentController::class, 'edit'])->name('equipment.edit');
+        Route::put('/equipment/{equipmentItem}', [AdminEquipmentController::class, 'update'])->name('equipment.update');
+        Route::delete('/equipment/{equipmentItem}', [AdminEquipmentController::class, 'destroy'])->name('equipment.destroy');
+    });

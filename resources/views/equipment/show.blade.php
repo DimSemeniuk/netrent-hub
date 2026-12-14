@@ -11,7 +11,6 @@
 
     <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div class="grid grid-cols-1 lg:grid-cols-12">
-            <!-- Зображення -->
             <div class="lg:col-span-5 bg-slate-100 min-h-72 flex items-center justify-center overflow-hidden">
                 @if($equipmentItem->image_path)
                     <img src="{{ asset('storage/' . $equipmentItem->image_path) }}" alt="{{ $equipmentItem->title }}" class="w-full h-full object-cover">
@@ -25,7 +24,6 @@
                 @endif
             </div>
 
-            <!-- Детальна інформація -->
             <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col">
                 <div class="flex flex-wrap items-center gap-2 mb-3">
                     <span class="px-3 py-1 rounded-full text-xs font-semibold bg-sky-50 text-sky-700 border border-sky-200">
@@ -89,7 +87,6 @@
                     </div>
                 </div>
 
-                <!-- Блок оформлення заявки -->
                 <div class="mt-auto pt-4 border-t border-slate-100">
                     @if($errors->any())
                         <div class="mb-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-sm">
@@ -191,7 +188,6 @@
                                     </div>
                                 </div>
 
-                                <!-- Вибір часу оренди -->
                                 <div id="rental-time-box" class="p-3.5 rounded-xl bg-sky-50/60 border border-sky-200 space-y-3">
                                     <div class="text-xs font-semibold uppercase text-sky-900">
                                         Час оренди (у межах {{ $equipmentItem->starts_at->format('d.m.Y H:i') }} — {{ $equipmentItem->ends_at->format('d.m.Y H:i') }})

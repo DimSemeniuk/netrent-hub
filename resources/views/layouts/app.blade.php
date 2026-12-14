@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'NetRent Hub — Оренда мережевого обладнання')</title>
+    <title>@yield('title', 'NetRent Hub - Оренда мережевого обладнання')</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen flex flex-col bg-slate-50 text-slate-800 antialiased">
@@ -112,8 +112,7 @@
 
     <footer class="bg-slate-900 text-slate-400 text-sm mt-auto border-t border-slate-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row justify-between items-center gap-3">
-            <p>&copy; {{ date('Y') }} NetRent Hub — Система надання та бронювання мережевого обладнання.</p>
-            <p class="text-xs text-slate-500">Laravel + Blade + Tailwind CSS + MySQL</p>
+            <p>&copy; {{ date('Y') }} NetRent Hub - Система надання та бронювання мережевого обладнання.</p>
         </div>
     </footer>
 
