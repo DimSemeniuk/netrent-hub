@@ -53,12 +53,12 @@
                                 </td>
                                 <td class="py-3.5 px-4 text-right">
                                     <form method="POST" action="{{ route('requests.cancel', $item) }}"
-                                          data-confirm="Відмінити заявку на {{ $item->title }}?" class="inline">
+                                          data-confirm="Скасувати заявку на {{ $item->title }}?" class="inline">
                                         @csrf
                                         @method('PATCH')
                                         <button type="submit"
                                                 class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold transition cursor-pointer">
-                                            Відмінити
+                                            Скасувати
                                         </button>
                                     </form>
                                 </td>
@@ -71,11 +71,11 @@
     </section>
 
     <section>
-        <h2 class="text-xl font-bold text-slate-900 mb-4">Відмінені заявки ({{ $cancelledRequests->count() }})</h2>
+        <h2 class="text-xl font-bold text-slate-900 mb-4">Скасовані заявки ({{ $cancelledRequests->count() }})</h2>
 
         @if($cancelledRequests->isEmpty())
             <div class="bg-white rounded-2xl border border-slate-200 p-6 text-sm text-slate-500">
-                Відмінених заявок немає.
+                Скасованих заявок немає.
             </div>
         @else
             <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
@@ -101,7 +101,7 @@
                                 <td class="py-3.5 px-4 text-slate-500">{{ $req->updated_at->format('d.m.Y H:i') }}</td>
                                 <td class="py-3.5 px-4">
                                     <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600">
-                                        Відміна
+                                        Скасування
                                     </span>
                                 </td>
                             </tr>

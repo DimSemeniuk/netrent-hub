@@ -49,10 +49,5 @@
             Ще немає акаунту?
             <a href="{{ route('register') }}" class="font-semibold text-sky-600 hover:text-sky-700">Зареєструватися</a>
         </p>
-
-        <div class="mt-6 pt-4 border-t border-slate-100 text-xs text-slate-400 space-y-1">
-            <div>Тестовий адмін: <code class="text-slate-600">admin@netrent.test</code> / <code class="text-slate-600">Admin12345!</code></div>
-            <div>Тестовий користувач: <code class="text-slate-600">oleksandr@netrent.test</code> / <code class="text-slate-600">User12345!</code></div>
-        </div>
     </div>
 @endsection
